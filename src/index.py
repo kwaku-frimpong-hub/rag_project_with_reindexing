@@ -2,6 +2,7 @@ import argparse
 import os
 from pathlib import Path
 import ast
+import time
 
 
 def read_repo(f_path: str) -> list[Path]:
@@ -13,25 +14,14 @@ def read_repo(f_path: str) -> list[Path]:
         cur_dir = dirs.pop()
 
         if not cur_dir.is_file():
-            content = [ Path(cur_dir).joinpath(d) for d in os.listdir(cur_dir)]
+            content = [Path(cur_dir).joinpath(d) for d in os.listdir(cur_dir)]
             dirs.extend(content)
             continue
-        
+
         ext = cur_dir.name.rsplit('.', 1)
         if len(ext) == 2 and ext[1] in ['py', 'md']:
             res.append(cur_dir)
     return res
-
-
-def chunk_markdown(
-    f_path: Path,
-    chunk_size: int = 2
-):
-    pass
-
-
-def chunk_python(f_path: Path, chunk_size: int = 2):
-    pass
 
 
 def main():
@@ -54,7 +44,9 @@ def main():
         if file.name.rsplit('.', 1)[1] == 'md':
             chunk_markdown(file)
         else:
-            chunk_python(file)
+            chunks = chunk_python(file)
+            print(chunks)
+            time.sleep(10)
 
 
 if __name__ == "__main__":
