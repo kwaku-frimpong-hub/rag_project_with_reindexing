@@ -3,7 +3,7 @@ import os
 from pathlib import Path
 import ast
 import time
-
+from .utils_chunking import chunk_markdown, chunk_python
 
 def read_repo(f_path: str) -> list[Path]:
     dirs = [
@@ -24,6 +24,13 @@ def read_repo(f_path: str) -> list[Path]:
     return res
 
 
+def token_chunks(chunks: list[str]):
+    for chunk in chunks:
+        if not chunk:
+            continue
+        # call the tokenize method from llm
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -41,12 +48,12 @@ def main():
 
     files = read_repo('./vllm-0.10.1')
     for file in files:
+        chunks = []
         if file.name.rsplit('.', 1)[1] == 'md':
-            chunk_markdown(file)
+            chunks = chunk_markdown(file)
         else:
             chunks = chunk_python(file)
-            print(chunks)
-            time.sleep(10)
+        print(chunks)
 
 
 if __name__ == "__main__":

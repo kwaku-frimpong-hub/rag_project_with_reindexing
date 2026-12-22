@@ -1,6 +1,7 @@
 import ast
 from pathlib import Path
 from .data_models import MinimalSource
+import re
 
 
 def chunk_python(f_path: Path) -> list[str]:
@@ -38,5 +39,7 @@ def chunk_python(f_path: Path) -> list[str]:
 def chunk_markdown(
     f_path: Path,
     chunk_size: int = 2
-):
-    pass
+) -> list[str]:
+    rgx = re.compile(r"^#{1,3}[ \t]+")
+    content = f_path.read_text()
+    return rgx.split(content)
