@@ -1,6 +1,8 @@
 # Python-generated files
 __pycache__/
 *.py[oc]
+.mypy_cache/
+.pytest_cache/
 build/
 dist/
 wheels/
@@ -8,3 +10,7 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Local data and external source checkout
+datasets_public/
+vllm-0.10.1/
