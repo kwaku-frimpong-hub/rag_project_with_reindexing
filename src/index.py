@@ -1,8 +1,6 @@
 import argparse
 import os
 from pathlib import Path
-import ast
-import time
 from .utils_chunking import chunk_markdown, chunk_python
 from .utils_indexing import bm25, tf_idf
 
@@ -26,14 +24,14 @@ def read_repo(f_path: str) -> list[Path]:
     return res
 
 
-def token_chunks(chunks: list[str]):
+def token_chunks(chunks: list[str]) -> None:
     for chunk in chunks:
         if not chunk:
             continue
         # call the tokenize method from llm
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
         '--max_chunk_size', default=200, type=int,
