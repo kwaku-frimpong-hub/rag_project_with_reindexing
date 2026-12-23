@@ -4,6 +4,8 @@ from pathlib import Path
 import ast
 import time
 from .utils_chunking import chunk_markdown, chunk_python
+from .utils_indexing import bm25, tf_idf
+
 
 def read_repo(f_path: str) -> list[Path]:
     dirs = [
@@ -41,10 +43,14 @@ def main():
         '--method', type=str, default="bm25",
         help="select the method for indexing"
     )
+
     args = parser.parse_args()
     allowed_methods = ['bm25', 'tf-idf']
+
     if args.method not in allowed_methods:
         raise Exception("only used bm25 or tf-idf")
+    if args.max_chunk_size > 2000:
+        raise Exception("max_chunk_size cant be more than 2000")
 
     files = read_repo('./vllm-0.10.1')
     for file in files:
