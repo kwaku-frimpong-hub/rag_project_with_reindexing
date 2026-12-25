@@ -1,5 +1,7 @@
 import fire
-from .index import read_repo
+from .index import index_data
+import pathlib
+import os
 
 
 class RAG(object):
@@ -8,7 +10,7 @@ class RAG(object):
         k: int = 0,
         dataset_path: str = "",
         save_directory: str = "",
-        max_chunk_size: int = 0,
+        max_chunk_size: int = 2000,
         student_search_results_path: str = ""
     ):
         self.max_chunk_size = max_chunk_size
@@ -18,9 +20,7 @@ class RAG(object):
         self.dataset_path = dataset_path
 
     def index(self) -> None:
-        if not(0 < self.max_chunk_size <= 2000):
-            raise ValueError("max chunk size must be between 1-2000")
-        dirs = read_repo('./vllm-0.10.1')
+        index_data(self.max_chunk_size)
 
     def search(self, query: str) -> None:
         print("search through our indexed resources bs")

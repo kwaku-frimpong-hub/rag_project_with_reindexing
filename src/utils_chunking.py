@@ -4,7 +4,17 @@ from .data_models import MinimalSource
 import re
 
 
-def chunk_python(f_path: Path) -> list[str]:
+def check_chunk(chunk: str, mx_size: int) -> list[str]:
+    res: list[str] = []
+    for i in range(0, len(chunk), mx_size):
+        res.append(chunk[i: mx_size + i])
+    return res
+
+
+def chunk_python(
+    f_path: Path, 
+    max_chunk_size: int
+) -> list[str]:
     source = f_path.read_text()
     lines = source.splitlines(keepends=True)
     chunks = []
@@ -24,9 +34,11 @@ def chunk_python(f_path: Path) -> list[str]:
 
         preamble = "".join(lines[cursor:start]).strip()
         if preamble:
-            chunks.append(preamble)
+            chunks.extend(check_chunk(preamble, max_chunk_size))
 
-        chunks.append("".join(lines[start:end]).rstrip())
+        chunks.extend(
+            check_chunk("".join(lines[start:end]).rstrip(), max_chunk_size)
+        )
         cursor = end
 
     remainder = "".join(lines[cursor:]).strip()
@@ -38,8 +50,12 @@ def chunk_python(f_path: Path) -> list[str]:
 
 def chunk_markdown(
     f_path: Path,
-    chunk_size: int = 2
+    max_chunk_size
 ) -> list[str]:
     rgx = re.compile(r"^#{1,3}[ \t]+")
     content = f_path.read_text()
-    return rgx.split(content)
+    arr = rgx.split(content)
+    chunks: list[str] = []
+    for rs in arr:
+        chunks.extend(check_chunk(rs, max_chunk_size))
+    return chunks
