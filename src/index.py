@@ -67,9 +67,15 @@ def index_data(max_chunk_size: int) -> None:
             chunks = chunk_markdown(dir, max_chunk_size)
     
         for chunk in chunks:
-            db_chunks.append(
-                {"len": len(chunk[0]), "chunk": chunk[0], "id": chunk_id}
-            )
+            db_chunks.append({
+                "len": len(chunk[0]), 
+                "chunk": chunk[0], 
+                "id": chunk_id,
+                "file_path": str(dir),
+                "start_i": chunk[1],
+                "end_i": chunk[2]
+            })
+
             tokens = tokenize(chunk[0])
             mp = Counter(tokens)
             for token, count in mp.items():
