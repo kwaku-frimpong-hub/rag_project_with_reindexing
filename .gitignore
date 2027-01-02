@@ -13,7 +13,7 @@ wheels/
 
 # Local data and external source checkout
 datasets_public/
-vllm-0.10.1/
+data/raw/vllm-0.10.1/
 *.pdf
 plan.md
 tests/
