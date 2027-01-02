@@ -40,7 +40,7 @@ def index_data(max_chunk_size: int) -> None:
     processed_chunks = Path('./data/processed/chunks.json')
     processed_inverted_tree = Path('./data/processed/index_tree.json')
     chunk_id = 0
-    db_chunks, db_invt_tree = [], {}
+    db_chunks, db_invt_tree = {}, {}
 
     processed_chunks.parent.mkdir(parents=True, exist_ok=True)
     processed_inverted_tree.parent.mkdir(parents=True, exist_ok=True)
@@ -67,16 +67,16 @@ def index_data(max_chunk_size: int) -> None:
             chunks = chunk_markdown(dir, max_chunk_size)
     
         for chunk in chunks:
-            db_chunks.append({
-                "len": len(chunk[0]), 
+            tokens = tokenize(chunk[0])
+            db_chunks[chunk_id] = {
+                "len": len(tokens), 
                 "chunk": chunk[0], 
                 "id": chunk_id,
                 "file_path": str(dir),
                 "start_i": chunk[1],
                 "end_i": chunk[2]
-            })
+            }
 
-            tokens = tokenize(chunk[0])
             mp = Counter(tokens)
             for token, count in mp.items():
                 db_invt_tree[token] = db_invt_tree.get(token, {})
