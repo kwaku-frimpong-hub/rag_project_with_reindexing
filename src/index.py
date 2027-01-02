@@ -11,7 +11,8 @@ from collections import Counter
 TOKEN_PATTERN = re.compile(r"\w+(?:[-']\w+)*")
 
 def tokenize(text: str) -> list[str]:
-    return TOKEN_PATTERN.findall(text.casefold().replace("’", "'"))
+    normalized = text.casefold().replace("’", "'").replace("_", " ")
+    return TOKEN_PATTERN.findall(normalized)
 
 
 def read_repo(f_path: str) -> list[Path]:
