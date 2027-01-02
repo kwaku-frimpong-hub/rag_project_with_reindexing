@@ -45,18 +45,6 @@ def index_data(max_chunk_size: int) -> None:
     processed_chunks.parent.mkdir(parents=True, exist_ok=True)
     processed_inverted_tree.parent.mkdir(parents=True, exist_ok=True)
 
-    try:
-        with processed_chunks.open('r', encoding='utf-8') as fh:
-            db_chunks = json.load(fh)
-    except Exception as e:
-        ...
-
-    try:
-        with processed_inverted_tree.open('r', encoding='utf-8') as fh:
-            db_invt_tree = json.load(fh)
-    except Exception as e:
-        ...
-
     for dir in dirs:
         file_ext = dir.name.rsplit('.', 1)[1]
         chunks = []
