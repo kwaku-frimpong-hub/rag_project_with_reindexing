@@ -17,3 +17,5 @@ data/raw/vllm-0.10.1/
 *.pdf
 plan.md
 tests/
+
+./data/processed/
